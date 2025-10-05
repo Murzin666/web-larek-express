@@ -4,10 +4,13 @@ import { Error as MongooseError } from 'mongoose';
 import BadRequestError from '../errors/bad-request-error';
 import  ConflictError from '../errors/conflict-errors';
 
-export const getProducts = (req: Request, res: Response) => {
+export const getProducts = (req: Request, res: Response, next: NextFunction) => {
     return product.find({})
       .then(product => res.send({ data: product, total: product.length }))
-      .catch(() => res.status(500).send({ message: 'Произошла ошибка' }))
+      .catch((error) => {
+            console.error('Ошибка при получении товаров:', error);
+            return next(error);
+        });
 }
 
 export const createProduct = (req: Request, res: Response, next: NextFunction) => {

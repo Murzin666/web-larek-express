@@ -48,11 +48,8 @@ const createOrder = async (req: Request, res: Response, next: NextFunction) => {
     });
 
   } catch (error) {
-    console.error('Ошибка при создании заказа:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Внутренняя ошибка сервера'
-    });
+    console.error('Ошибка при получении товаров:', error);
+    return next(error);
   }
 };
 
